@@ -8,7 +8,6 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Link } from 'react-router-dom';
 import { Heart, Users, Calendar, Shield, MapPin } from 'lucide-react';
-import { CredentialsGrid } from '@/components/ui/Credentials';
 import ContactHelpSection from '@/components/contact/ContactHelpSection';
 import { Reveal, RevealList, RevealItem } from '@/components/animations/Reveal';
 
@@ -121,9 +120,6 @@ const Index = () => {
           </Reveal>
         </div>
       </section>
-
-      {/* Professional Credentials */}
-      <CredentialsGrid />
 
       {/* Patient Testimonials */}
       <Reveal width="100%">

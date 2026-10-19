@@ -1,4 +1,3 @@
-
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -9,14 +8,15 @@ import { AnimatePresence } from "framer-motion";
 import { HelmetProvider } from 'react-helmet-async';
 import PageTransition from "@/components/ui/PageTransition";
 import SEO from "@/components/SEO/Helmet";
-import StructuredData from "@/components/SEO/StructuredData";
 import Index from "./pages/Index";
 import About from "./pages/About";
 import Services from "./pages/Services";
+import Events from "./pages/Events";
 import Resources from "./pages/Resources";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 import LoadingPage from "./components/LoadingPage";
+import { AuthProvider } from "@/context/AuthContext";
 
 const queryClient = new QueryClient();
 
@@ -38,11 +38,13 @@ const App = () => {
     <HelmetProvider>
       <QueryClientProvider client={queryClient}>
         <TooltipProvider>
-          <Toaster />
-          <Sonner />
-          <BrowserRouter>
-            <AppRoutes />
-          </BrowserRouter>
+          <AuthProvider>
+            <Toaster />
+            <Sonner />
+            <BrowserRouter>
+              <AppRoutes />
+            </BrowserRouter>
+          </AuthProvider>
         </TooltipProvider>
       </QueryClientProvider>
     </HelmetProvider>
@@ -117,6 +119,12 @@ const AppRoutes = () => {
             ]
           }
         };
+      case '/events':
+        return {
+          title: 'Events & Workshops - Community Memory Health Programs | Memory Matters',
+          description: 'Join memory screening camps, caregiver support circles, and cognitive wellness workshops organized by Dr. Soumya Hegde in Bangalore.',
+          structuredData: {}
+        };
       case '/resources':
         return {
           title: 'Patient Resources - Memory Health Information | Memory Matters',
@@ -174,6 +182,11 @@ const AppRoutes = () => {
               <Services />
             </PageTransition>
           } />
+          <Route path="/events" element={
+            <PageTransition>
+              <Events />
+            </PageTransition>
+          } />
           <Route path="/resources" element={
             <PageTransition>
               <Resources />
@@ -189,6 +202,6 @@ const AppRoutes = () => {
       </AnimatePresence>
     </>
   );
-}
+};
 
 export default App;

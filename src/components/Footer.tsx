@@ -20,8 +20,8 @@ const Footer = () => {
               </div>
             </div>
             <p className="text-gray-300 mb-6 leading-relaxed">
-              Compassionate care for memory and neurological conditions. Dr. Soumya Hegde and our team
-              provide comprehensive, patient-centered services to support you and your family on your health journey.
+              Compassionate care for memory and neurological conditions. Dr. Soumya Hegde and her team
+              provide comprehensive, patient-centered services to support you and your family on your mental health journey.
             </p>
 
             <div className="space-y-3">
@@ -71,6 +71,9 @@ const Footer = () => {
               </Link>
               <Link to="/services" className="block text-gray-300 hover:text-medical-teal transition-colors duration-200 hover:translate-x-1">
                 Our Services
+              </Link>
+              <Link to="/events" className="block text-gray-300 hover:text-medical-teal transition-colors duration-200 hover:translate-x-1">
+                Events & Workshops
               </Link>
               <Link to="/resources" className="block text-gray-300 hover:text-medical-teal transition-colors duration-200 hover:translate-x-1">
                 Patient Resources

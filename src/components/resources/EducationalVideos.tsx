@@ -1,67 +1,39 @@
-
 import React from 'react';
 import { Card, CardContent } from '@/components/ui/card';
-import { Play } from 'lucide-react';
+import { Play, Trash2 } from 'lucide-react';
+import { VideoResource, deleteCustomResource, DEFAULT_VIDEOS } from '@/services/resourceStore';
+import { useAuth } from '@/context/AuthContext';
 
-const EducationalVideos = ({ searchQuery }: { searchQuery: string }) => {
-  const educationalVideos = [
-    {
-      title: "Anxiety in the elderly with Dr Soumya Hegde",
-      videoId: "uNzQu1L2jXk",
-      description: "Comprehensive overview of mental health challenges and treatment approaches."
-    },
-    {
-      title: "Anxiety: An alarm and a motivator",
-      videoId: "d2DLgziAR0Y",
-      description: "Important insights into cognitive health changes as we age and prevention strategies."
-    },
-    {
-      title: "Anxiety in the elderly: What's different?",
-      videoId: "_iJAqVlbocY",
-      description: "How families can effectively support loved ones dealing with mental health issues."
-    },
-    {
-      title: "Diagnosing anxiety in the elderly",
-      videoId: "7ocAVulSUw8",
-      description: "Essential information about recognizing and diagnosing anxiety symptoms in elderly patients."
-    },
-    {
-      title: "Treating anxiety in the elderly",
-      videoId: "hF81KFUUHyY",
-      description: "Comprehensive guide to treating anxiety disorders in elderly patients and when to seek professional help."
-    },
-    {
-      title: "Anxiety in the elderly: FAQs",
-      videoId: "sqWZzesfSiI",
-      description: "The importance of early detection and intervention in mental health care."
-    },
-    {
-      title: "My father refuses to seek therapy",
-      videoId: "rSMVthBsBG0",
-      description: "Understanding and addressing resistance to therapy in elderly family members."
-    },
-    {
-      title: "My mother lives alone",
-      videoId: "UCud3PegZCk",
-      description: "Building awareness about neurological health and preventive care strategies."
-    },
-    {
-      title: "I'm a senior citizen and my spouse has anxiety",
-      videoId: "mt_-GIwBRd0",
-      description: "Practical approaches for senior citizens supporting spouses with anxiety disorders."
-    }
-  ];
+interface EducationalVideosProps {
+  searchQuery?: string;
+  videos?: VideoResource[];
+  onDeleted?: () => void;
+}
 
-  const filteredVideos = educationalVideos.filter(video =>
+const EducationalVideos: React.FC<EducationalVideosProps> = ({
+  searchQuery = '',
+  videos = DEFAULT_VIDEOS,
+  onDeleted,
+}) => {
+  const { isAuthenticated } = useAuth();
+
+  const filteredVideos = videos.filter((video) =>
     video.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
     video.description.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
+  const handleDelete = async (id: string, title: string) => {
+    if (window.confirm(`Are you sure you want to remove the video "${title}"?`)) {
+      await deleteCustomResource(id);
+      if (onDeleted) onDeleted();
+    }
+  };
+
   if (filteredVideos.length === 0) {
     return (
       <section className="py-12 bg-white">
-        <div className="text-center text-gray-500">
-          No resources found matching "{searchQuery}"
+        <div className="text-center text-gray-500 font-inter">
+          No video resources found matching "{searchQuery}"
         </div>
       </section>
     );
@@ -80,8 +52,8 @@ const EducationalVideos = ({ searchQuery }: { searchQuery: string }) => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredVideos.map((video, index) => (
-            <Card key={index} className="hover:shadow-lg transition-shadow duration-300">
+          {filteredVideos.map((video) => (
+            <Card key={video.id || video.videoId} className="hover:shadow-lg transition-shadow duration-300 relative group">
               <CardContent className="p-6">
                 <div className="aspect-video mb-4 bg-gray-100 rounded-lg overflow-hidden">
                   <iframe
@@ -95,11 +67,24 @@ const EducationalVideos = ({ searchQuery }: { searchQuery: string }) => {
                     className="w-full h-full"
                   ></iframe>
                 </div>
-                <div className="flex items-start space-x-3 mb-3">
-                  <Play className="w-5 h-5 text-medical-teal flex-shrink-0 mt-1" />
-                  <h3 className="font-playfair text-xl text-medical-charcoal">
-                    {video.title}
-                  </h3>
+                <div className="flex items-start justify-between space-x-2 mb-3">
+                  <div className="flex items-start space-x-3">
+                    <Play className="w-5 h-5 text-medical-teal flex-shrink-0 mt-1" />
+                    <h3 className="font-playfair text-xl text-medical-charcoal">
+                      {video.title}
+                    </h3>
+                  </div>
+
+                  {isAuthenticated && video.isCustom && (
+                    <button
+                      onClick={() => handleDelete(video.id, video.title)}
+                      className="p-1.5 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors flex-shrink-0"
+                      title="Delete video resource"
+                      aria-label="Delete video"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  )}
                 </div>
                 <p className="font-inter text-gray-700 text-sm leading-relaxed">
                   {video.description}
