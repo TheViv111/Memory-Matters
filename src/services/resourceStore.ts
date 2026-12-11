@@ -125,6 +125,15 @@ export const DEFAULT_VIDEOS: VideoResource[] = [
 
 export const DEFAULT_ARTICLES: ArticleResource[] = [
   {
+    id: 'default-art-14',
+    type: 'article',
+    title: "We Want Our Parents in Therapy. Do They Want to Participate?",
+    source: "The Hindu",
+    description: "Dr. Soumya Hegde discusses why therapy requires voluntary buy-in and insight, why ageing parents often hesitate to enter psychotherapy, and alternative ways families can navigate generational gaps.",
+    url: "https://www.thehindu.com/sci-tech/health/we-want-our-parents-in-therapy-do-they-want-to-participate/article71760746.ece",
+    category: "Family Dynamics & Therapy"
+  },
+  {
     id: 'default-art-1',
     type: 'article',
     title: "A Place to Go When Memory Fails: Specialized Memory Care & Rehabilitation",
