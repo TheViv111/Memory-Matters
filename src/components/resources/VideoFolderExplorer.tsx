@@ -159,7 +159,7 @@ const VideoFolderExplorer: React.FC<VideoFolderExplorerProps> = ({
                       <iframe
                         width="100%"
                         height="100%"
-                        src={`https://www.youtube.com/embed/${video.videoId}`}
+                        src={video.embedUrl || `https://www.youtube.com/embed/${video.videoId}`}
                         title={video.title}
                         frameBorder="0"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -194,6 +194,8 @@ const VideoFolderExplorer: React.FC<VideoFolderExplorerProps> = ({
                         </button>
                       )}
                     </div>
+
+                    {video.segmentLabel && <p className="text-xs font-inter text-medical-teal mb-2">{video.segmentLabel}</p>}
 
                     <p className="font-inter text-gray-600 text-sm leading-relaxed mt-auto">
                       {video.description}
@@ -268,7 +270,7 @@ const VideoFolderExplorer: React.FC<VideoFolderExplorerProps> = ({
                     <iframe
                       width="100%"
                       height="100%"
-                      src={`https://www.youtube.com/embed/${video.videoId}`}
+                      src={video.embedUrl || `https://www.youtube.com/embed/${video.videoId}`}
                       title={video.title}
                       frameBorder="0"
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -284,6 +286,8 @@ const VideoFolderExplorer: React.FC<VideoFolderExplorerProps> = ({
                         {video.title}
                       </h3>
                     </div>
+
+                    {video.segmentLabel && <p className="text-xs font-inter text-medical-teal mb-2">{video.segmentLabel}</p>}
 
                     {isAuthenticated && video.isCustom && (
                       <button

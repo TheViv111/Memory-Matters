@@ -6,6 +6,13 @@ export interface VideoResource {
   title: string;
   videoId: string;
   description: string;
+  channel?: string;
+  url?: string;
+  embedUrl?: string;
+  startSeconds?: number;
+  endSeconds?: number;
+  segmentLabel?: string;
+  publishedDate?: string;
   folder?: string;
   isCustom?: boolean;
   createdAt?: number;
@@ -19,6 +26,8 @@ export interface ArticleResource {
   category: string;
   url: string;
   description: string;
+  publishedDate?: string;
+  publicationType?: string;
   isCustom?: boolean;
   createdAt?: number;
 }
@@ -120,6 +129,31 @@ export const DEFAULT_VIDEOS: VideoResource[] = [
     title: "Ageing and Mental Health: Navigating Cognitive Changes",
     videoId: "sEue2QhFaBA",
     description: "In-depth clinical and community talk by Dr. Soumya Hegde on healthy psychological aging, distinguishing normal age-related changes from cognitive decline, and proactive family steps."
+  },
+  {
+    id: 'default-vid-12', type: 'video', folder: 'Dementia & Memory Care',
+    title: 'Demystifying Dementia: An Insight into Alzheimer\'s Disease',
+    videoId: 'aKi6aSdA3KQ', channel: 'Indian Academy of Geriatrics Student Chapter',
+    url: 'https://www.youtube.com/watch?v=aKi6aSdA3KQ&t=4550s',
+    embedUrl: 'https://www.youtube.com/embed/aKi6aSdA3KQ?start=4550&end=8510', startSeconds: 4550, endSeconds: 8510,
+    segmentLabel: '1:15:50 – 2:21:50 (Dr. Hegde\'s talk & Q&A)', publishedDate: '2021-01-26',
+    description: 'Dr. Soumya Hegde discusses behavioural and psychological symptoms of dementia (BPSD), caregiver burnout, safety strategies for wandering, and holistic clinical management.'
+  },
+  {
+    id: 'default-vid-13', type: 'video', folder: 'Dementia & Memory Care',
+    title: 'Alzheimer\'s, Caregiving and More', videoId: 'Qk-bizvR3g0', channel: 'EldersIndia',
+    url: 'https://www.youtube.com/watch?v=Qk-bizvR3g0&t=499s',
+    embedUrl: 'https://www.youtube.com/embed/Qk-bizvR3g0?start=499&end=1905', startSeconds: 499, endSeconds: 1905,
+    segmentLabel: '0:08:19 – 0:31:45 (Solo presentation; also joins Q&A from 0:50:10 – 1:09:30)', publishedDate: '2023-09-23',
+    description: 'Dr. Soumya Hegde explains early warning signs of dementia, normal ageing vs. dementia, modifiable risk factors like hearing loss, and current and emerging treatments.'
+  },
+  {
+    id: 'default-vid-14', type: 'video', folder: 'Cognitive Health & Prevention',
+    title: 'Mental Health of Elderly Women & Legal Provisions Available', videoId: 'ONZbnL48em4', channel: 'Janaseva Foundation',
+    url: 'https://www.youtube.com/watch?v=ONZbnL48em4&t=7526s',
+    embedUrl: 'https://www.youtube.com/embed/ONZbnL48em4?start=7526&end=9288', startSeconds: 7526, endSeconds: 9288,
+    segmentLabel: '2:05:26 – 2:34:48 (Dr. Hegde\'s session)', publishedDate: '2021-03-08',
+    description: 'Talk by Dr. Soumya Hegde on mental health challenges facing elderly women and available legal protections, from the National Webinar on Rights & Issues of Elderly Women.'
   }
 ];
 
@@ -249,6 +283,51 @@ export const DEFAULT_ARTICLES: ArticleResource[] = [
     description: "Official faculty profile detailing Dr. Soumya Hegde's specialist clinical training across the UK and India, and her masterclasses on dementia care models and clinical pathways.",
     url: "https://neurologyacademy.org/profiles/dr-soumya-hegde",
     category: "Academic & Training Leadership"
+  },
+  {
+    id: 'default-art-15', type: 'article', title: 'The Long Forgetting: Inside India\'s Dementia Emergency', source: 'IndiaSpend', category: 'Media Feature',
+    publishedDate: '2025-07-20', publicationType: 'Media Feature', url: 'https://www.indiaspend.com/cover-story/the-long-forgetting-inside-indias-dementia-emergency-961448',
+    description: 'Cover story on India\'s rising dementia burden quoting Dr. Soumya Hegde on behavioural changes including agitation, delusions, hallucinations, and suspiciousness.'
+  },
+  {
+    id: 'default-art-16', type: 'article', title: 'The Busy Brain: Cognitive Activities with Dementia Patients for Home Care', source: 'The Better India (Silver Talkies)', category: 'Dementia Home Care',
+    publishedDate: '2017-07-04', publicationType: 'Guide / Interview', url: 'https://thebetterindia.com/107016/the-busy-brain-cognitive-activities-with-dementia-patients/',
+    description: 'Practical home-care guide featuring Dr. Soumya Hegde on tailoring familiar, meaningful daily cognitive activities for people with dementia.'
+  },
+  {
+    id: 'default-art-17', type: 'article', title: 'Late-Stage Dementia Home Care: Challenges and Practical Suggestions for Families', source: 'PatientsEngage', category: 'Dementia Home Care',
+    publishedDate: '2017-08-28', publicationType: 'Guide / Interview', url: 'https://www.patientsengage.com/conditions/late-stage-dementia-home-care-challenges-practical-suggestions-families',
+    description: 'Single-page overview by Swapna Kishore synthesizing her 6-part Dementia Care Notes interview series with Dr. Soumya Hegde on late-stage home care.'
+  },
+  {
+    id: 'default-art-18', type: 'article', title: 'Dementia Costs Soaring; Govt Unfazed', source: 'Bangalore Mirror', category: 'Media Feature',
+    publishedDate: '2016-02-16', publicationType: 'Media Feature', url: 'https://bangaloremirror.indiatimes.com/bangalore/others/dementia-costs-soaring-govt-unfazed/articleshow/51001384.cms',
+    description: 'Article quoting Dr. Soumya Hegde on the direct monthly costs of home caregiving and medical supplies for dementia families in India.'
+  },
+  {
+    id: 'default-art-19', type: 'article', title: 'Bringing Spring Back in the Autumn', source: 'The Times of India', category: 'Media Feature',
+    publishedDate: '2012-04-02', publicationType: 'Media Feature', url: 'https://timesofindia.indiatimes.com/city/bengaluru/bringing-spring-back-in-the-autumn/articleshow/12498475.cms',
+    description: 'Feature quoting Dr. Soumya Hegde on prioritizing psychological and non-pharmacological therapies over heavy medication in elder care.'
+  },
+  {
+    id: 'default-art-20', type: 'article', title: 'Bringing Up a \'Young-Again\' Mom', source: 'Bangalore Mirror', category: 'Media Feature',
+    publishedDate: '2013-09-26', publicationType: 'Media Feature', url: 'https://bangaloremirror.indiatimes.com/bangalore/others/marriage-alliance-bangalore-news-alzheimers-day/articleshow/23058768.cms',
+    description: 'World Alzheimer\'s Day story following a family\'s care journey under Dr. Soumya Hegde at Nightingales Centre for Ageing and Alzheimer\'s.'
+  },
+  {
+    id: 'default-art-21', type: 'article', title: 'Delays and Underdiagnoses of Dementia in the LMICs: Pathways and Factors', source: 'Alzheimer\'s & Dementia (Vol. 18, S8)', category: 'Dementia Diagnosis & Epidemiology',
+    publishedDate: '2022-12-01', publicationType: 'Academic Publication', url: 'https://www.researchgate.net/publication/366456853_Delays_and_underdiagnoses_of_dementia_in_the_LMICs_Pathways_and_factors',
+    description: 'Co-authored by Ratnavalli Ellajosyula, Jwala Narayanan, Soumya Hegde, and Peter Watson on diagnostic pathways and delays in urban India.'
+  },
+  {
+    id: 'default-art-22', type: 'article', title: 'Embracing the Golden Years', source: 'Southshore Innovations (Open-Access Handbook)', category: 'Book / Handbook',
+    publishedDate: '2023-04-08', publicationType: 'Book / Handbook', url: 'https://southshore.in/api/uploads/openaccess/pdfs/12.pdf',
+    description: 'Open-access eldercare handbook listing Dr. Soumya Hegde among its expert contributors.'
+  },
+  {
+    id: 'default-art-23', type: 'article', title: 'Let\'s Get Social: Age is Just a Number', source: 'Bangalore International Centre', category: 'Event / Profile',
+    publishedDate: '2019-11-05', publicationType: 'Event / Profile', url: 'https://bangaloreinternationalcentre.org/event/lets-get-social/',
+    description: 'Panel event page and speaker biography for Dr. Soumya Hegde on active ageing and community dementia care.'
   }
 ];
 
